@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Deeghayu Arandara, Building Kloratech. The Kloratech logo, with violet pixels falling into green columns that grow.">
+  <img src="assets/banner-light.svg" width="100%" alt="Deeghayu Arandara. A K made of squares, with violet pixels falling into green columns that grow.">
 </picture>
 
 <br>

@@ -19,19 +19,18 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 # ---------------------------------------------------------------- SETTINGS
 NAME_LINES = ["Deeghayu", "Arandara"]
-TAGLINE = "Building Kloratech"
 
 THEMES = {
     "dark": dict(bg="#0D1030", text="#FFFFFF", sub="#A79EFF", rain="#A79EFF",
-                 logo="kloratech-logo-for-dark-backgrounds.svg"),
+                 logo="kloratech-icon-for-dark-backgrounds.svg"),
     "light": dict(bg="#FFFFFF", text="#0D1030", sub="#4433FF", rain="#4433FF",
-                  logo="kloratech-logo-colour.svg"),
+                  logo="kloratech-icon-colour.svg"),
 }
 GREENS = ["#0B5E45", "#00854F", "#14A568", "#2EE6A0"]  # bottom to top
 YELLOW = "#FFC83D"
 
 LOOP = 14.0        # seconds for one round of rain
-RAIN_START = 3.2   # the logo and name arrive first
+RAIN_START = 3.0   # the K and name arrive first
 FALL = 1.15        # seconds a pixel takes to land
 
 BUTTONS = [("website", "kloratech.com"), ("github", "Kloratech on GitHub"),
@@ -103,7 +102,6 @@ def logo_block(file, x, y, width):
     height = width * vh / vw
     body = src[src.index(">") + 1: src.rindex("</svg>")]
     squares = re.findall(r"<rect [^>]*/>", body)
-    word = body[body.index("<g "):]
 
     rng = random.Random(7)   # same scatter every build
     css, out = [], []
@@ -115,7 +113,7 @@ def logo_block(file, x, y, width):
                    f".k{i}{{animation:k{i} 1.3s cubic-bezier(.2,.8,.2,1) {delay:.2f}s both}}")
         out.append(square.replace("<rect ", f'<rect class="k{i}" ', 1))
     svg = (f'<svg x="{x}" y="{y}" width="{width}" height="{height:.2f}" viewBox="{view}" overflow="visible">'
-           + "".join(out) + f'<g class="word">{word}</g></svg>')
+           + "".join(out) + "</svg>")
     return svg, "".join(css)
 
 
@@ -192,26 +190,22 @@ def columns(theme):
 # ---------------------------------------------------------------- BANNER
 def banner(mode, bold, medium):
     t = THEMES[mode]
-    logo, logo_css = logo_block(t["logo"], LEFT, 54, 330)
+    logo, logo_css = logo_block(t["logo"], LEFT - 6, 52, 92)
     name = "".join(
-        f'<path class="n{i}" fill="{t["text"]}" d="{bold.outline(line, 96, LEFT - 4, 224 + i * 100, -0.015)[0]}"/>'
+        f'<path class="n{i}" fill="{t["text"]}" d="{bold.outline(line, 96, LEFT - 4, 252 + i * 100, -0.015)[0]}"/>'
         for i, line in enumerate(NAME_LINES))
-    tag = f'<path class="tag" fill="{t["sub"]}" d="{medium.outline(TAGLINE, 40, LEFT, 384)[0]}"/>'
     field, field_css = columns(t)
 
     css = (logo_css + field_css
            + "@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}"
-           + "@keyframes fade{from{opacity:0}to{opacity:1}}"
-           + ".word{animation:fade .8s ease-out 1.35s both}"
-           + ".n0{animation:in .9s cubic-bezier(.2,.8,.2,1) 1.9s both}"
-           + ".n1{animation:in .9s cubic-bezier(.2,.8,.2,1) 2.05s both}"
-           + ".tag{animation:in .9s cubic-bezier(.2,.8,.2,1) 2.4s both}"
+           + ".n0{animation:in .9s cubic-bezier(.2,.8,.2,1) 1.6s both}"
+           + ".n1{animation:in .9s cubic-bezier(.2,.8,.2,1) 1.75s both}"
            + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}")
-    label = f'{" ".join(NAME_LINES)}, {TAGLINE}. Kloratech.'
+    label = " ".join(NAME_LINES)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
             f'role="img" aria-label="{label}"><title>{label}</title><style>{css}</style>'
             f'<rect width="{W}" height="{H}" rx="12" fill="{t["bg"]}"/>'
-            f'{field}{logo}{name}{tag}</svg>\n')
+            f'{field}{logo}{name}</svg>\n')
 
 
 def button(text, face):
