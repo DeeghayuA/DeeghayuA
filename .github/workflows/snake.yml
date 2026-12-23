@@ -1,4 +1,4 @@
-name: Generate Maroon Snake Animation
+name: Generate Snake Animation
 
 on:
   schedule: # runs automatically every 12 hours
@@ -15,10 +15,10 @@ jobs:
       - uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
-          # This generates both a light and dark mode SVG with your maroon theme!
+          # Light and dark snake in the Kloratech colours
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#000000&color_dots=#ebedf0,#e1e4e8,#d1d5da,#959da5,#24292e
-            dist/github-contribution-grid-snake-dark.svg?bg_color=#0d1117&color_snake=#ffffff&color_dots=#0d1117,#21262d,#30363d,#8b949e,#ffffff
+            dist/github-contribution-grid-snake.svg?color_snake=#4433FF&color_dots=#EEF0FA,#2EE6A0,#14A568,#00854F,#0B5E45
+            dist/github-contribution-grid-snake-dark.svg?bg_color=#0d1117&color_snake=#A79EFF&color_dots=#161B22,#0B5E45,#00854F,#14A568,#2EE6A0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           
